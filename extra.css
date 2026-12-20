@@ -1,0 +1,571 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono&display=swap');
+
+:root {
+  --md-text-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --md-code-font: "JetBrains Mono", monospace;
+}
+
+.md-tag {
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: #334155;
+  background: #cbd5e1;
+  border: 1px solid #b6c2d1;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .12);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+a.md-tag:hover {
+  background: #94a3b8;
+  border-color: #94a3b8;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, .2);
+  transform: translateY(-1px);
+  color: #0f172a;
+  text-decoration: none;
+}
+
+/* Left primary navigation (desktop sidebar + mobile drawer) is replaced by
+   the "Tags" link in the header, so hide it everywhere. */
+.md-sidebar--primary {
+  display: none !important;
+}
+
+.md-header__button[for="__drawer"] {
+  display: none !important;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content__inner {
+    margin-left: 0 !important;
+  }
+}
+
+.md-header__tags-link {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: .6rem;
+  padding: .4rem .8rem;
+  border-radius: 1.2rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+
+.md-header__tags-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentcolor;
+}
+
+.md-header__tags-link:hover,
+.md-header__tags-link--active {
+  background-color: rgba(255, 255, 255, .15);
+}
+
+/* Search box styled to match the header Home pill */
+@media screen and (min-width: 60em) {
+  .md-search {
+    margin-left: .5rem;
+  }
+  .md-search__form {
+    border-radius: 1.2rem;
+    background-color: rgba(255, 255, 255, .15);
+    transition: background-color .2s;
+  }
+  .md-search__form:hover,
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    background-color: rgba(255, 255, 255, .25);
+  }
+  .md-search__input {
+    border-radius: 1.2rem;
+    font-weight: 600;
+  }
+  .md-search__input::placeholder {
+    color: rgba(255, 255, 255, .8);
+  }
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-header__tags-link span {
+    display: none;
+  }
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title,
+.md-nav__title,
+.md-nav__link {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+
+/* Increase the width of code blocks */
+.md-typeset pre code {
+    white-space: pre-wrap; /* Allows code to wrap */
+    word-wrap: break-word; /* Breaks long words if necessary */
+    overflow-x: auto; /* Ensures that the block does not overflow */
+}
+
+/* Optional: Set a maximum width for the code block */
+.md-typeset pre {
+    max-width: 100%; /* Ensures the code block doesn't exceed the container width */
+}
+
+.md-header__button.md-logo img, .md-header__button.md-logo svg {
+    fill: currentcolor;
+    display: block;
+    height: 2.0rem;
+    width: auto;
+}
+
+.md-header {
+    background-color: #212f3c;
+    box-shadow: 0 0 .2rem #0000, 0 .2rem .4rem #0000;
+    color: var(--md-primary-bg-color);
+    display: block;
+    left: 0;
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 4;
+}
+
+/* ~/moham/dev looks better with monospace */
+.md-header__title {
+    font-family: "JetBrains Mono";
+}
+
+/* Ensure second-level navigation items are visible */
+.md-nav__item {
+    display: block;
+}
+
+.md-nav__list ul {
+    display: block !important; /* Override potential collapse styles */
+}
+
+/* Optional: Adjust padding/margin for nested items on small screens */
+.md-nav__list ul li {
+    padding-left: 1em; /* Indent second-level items */
+}
+
+/* Optional: Customize for mobile view */
+@media (max-width: 768px) {
+    .md-nav__list ul {
+        padding-left: 0;
+    }
+
+    .md-nav__item {
+        margin-bottom: 0.5em;
+    }
+}
+
+
+.md-nav--primary .md-nav__title[for=__drawer] {
+    background-color: #212f3c;
+        color: var(--md-primary-bg-color);
+        font-weight: 700;
+        height: 3.4rem;
+        padding: 0 .8rem;
+}
+
+/* On desktop the sidebar's own title bar is just an empty duplicate of the
+   header logo (which Material hides at this breakpoint), so drop it. */
+@media screen and (min-width: 76.25em) {
+    .md-nav--primary .md-nav__title[for=__drawer] {
+        display: none;
+    }
+}
+
+.md-nav__link {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+}
+
+.md-nav__item--nested > label.md-nav__link {
+    font-size: 0.8rem;
+}
+
+.md-nav__link[href="/"] {
+    font-size: 0.8rem;
+}
+
+.md-sidebar__scrollwrap {
+    background-color:  #f6f7f7;
+      border-right: 5px solid #212f3c;
+}
+
+.md-main{
+    background-color:  #f6f7f7;
+}
+
+.md-main__inner {
+  margin-top: 0 !important;
+}
+
+.md-nav--primary .md-nav__item--home {
+  background: #212f3c;
+  width: 100%;
+}
+
+.md-nav--primary .md-nav__item--home > .md-nav__link {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  box-sizing: border-box;
+  padding: .75rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  border-top: 0;
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  color: #212f3c;
+}
+
+.md-typeset h2 {
+  background: #C4C4C4;
+  color: #212f3c;
+  border-left: 5px solid #212f3c;
+  padding: .5rem .75rem;
+  margin: 1.25rem 0 .75rem;
+  line-height: 1.25;
+}
+
+/* Tag headings on the Tags page: no banner, just the tag pill */
+.md-typeset h2:has(> .md-tag) {
+  background: none;
+  border-left: 0;
+  padding: 0;
+}
+
+.md-typeset h1 .headerlink,
+.md-typeset h2 .headerlink {
+  color: currentColor;
+  opacity: .65;
+}
+.md-typeset h1:hover .headerlink,
+.md-typeset h2:hover .headerlink {
+  opacity: 1;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.responsive-table td {
+  vertical-align: top;
+  padding: 10px;
+  background-color: #f2f4f4;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .responsive-table td:first-child {
+    width: 75%;
+  }
+
+  .responsive-table td:last-child {
+    width: 25%;
+    text-align: right;
+  }
+
+  .responsive-table img {
+    float: right;
+    width: 90%;
+    height: auto;
+    margin-left: 1rem;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .responsive-table,
+  .responsive-table tr {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .responsive-table td {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .responsive-table img {
+    display: block;
+    float: none;
+    width: 30%;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+}
+
+/* ==========================================================================
+   Portfolio facelift: homepage, case studies, experience, writing
+   ========================================================================== */
+
+:root {
+  --mp-navy: #212f3c;
+  --mp-ink: #1f2933;
+  --mp-muted: #52606d;
+  --mp-line: #d9dee3;
+  --mp-card: #ffffff;
+  --mp-accent: #e8a500;
+  --mp-link: #0b6bcb;
+}
+
+.md-typeset a { color: var(--mp-link); }
+
+/* Pages with hide: toc get a comfortable reading width */
+.md-content__inner { max-width: 60rem; }
+
+/* ---------- Hero ---------- */
+.md-typeset .hero {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.6rem 0 1rem;
+}
+.md-typeset .hero__text { flex: 1 1 auto; }
+.md-typeset .hero h1 {
+  margin: 0 0 .2rem;
+  font-size: 2.3rem;
+  letter-spacing: -.02em;
+}
+.md-typeset .hero__role {
+  margin: 0 0 .9rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .8rem;
+  color: var(--mp-muted);
+}
+.md-typeset .hero__pitch {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--mp-ink);
+  max-width: 38rem;
+}
+.md-typeset .hero__photo {
+  width: clamp(170px, 22vw, 260px);
+  height: clamp(170px, 22vw, 260px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(33, 47, 60, .18);
+  flex: 0 0 auto;
+}
+.md-typeset .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.1rem;
+}
+
+/* ---------- Buttons ---------- */
+.md-typeset a.btn {
+  display: inline-block;
+  padding: .45rem .95rem;
+  border-radius: 999px;
+  border: 1px solid var(--mp-navy);
+  color: var(--mp-navy);
+  font-weight: 600;
+  font-size: .72rem;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.md-typeset a.btn:hover { background: var(--mp-navy); color: #fff; }
+.md-typeset a.btn--primary { background: var(--mp-navy); color: #fff; }
+.md-typeset a.btn--primary:hover { background: #33475b; }
+
+/* ---------- "Why this site exists" ---------- */
+.md-typeset .why-box {
+  background: #fff8e1;
+  border-left: 5px solid var(--mp-accent);
+  border-radius: 6px;
+  padding: .9rem 1.2rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.md-typeset .why-box p { margin: .3rem 0; line-height: 1.65; }
+.md-typeset .why-box__title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  color: var(--mp-navy);
+}
+
+/* ---------- Case study cards ---------- */
+.md-typeset .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.md-typeset a.card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  border-top: 4px solid var(--mp-navy);
+  border-radius: 8px;
+  padding: 1rem 1.1rem 1.1rem;
+  color: var(--mp-ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.md-typeset a.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(33, 47, 60, .14);
+  text-decoration: none;
+}
+.md-typeset .card__meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .62rem;
+  color: var(--mp-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.md-typeset .card__title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mp-navy);
+}
+.md-typeset .card__body { font-size: .75rem; line-height: 1.55; color: var(--mp-muted); }
+.md-typeset .card__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .3rem; }
+.md-typeset .card__tags span {
+  font-size: .6rem;
+  font-weight: 600;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: #e8edf2;
+  color: #334155;
+}
+
+/* ---------- Strengths ---------- */
+.md-typeset .strengths {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.md-typeset .strengths > div {
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  border-radius: 8px;
+  padding: .8rem 1rem;
+}
+.md-typeset .strengths p { margin: .25rem 0; font-size: .75rem; line-height: 1.55; }
+.md-typeset .strengths__title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: .82rem !important;
+  color: var(--mp-navy);
+}
+
+/* ---------- Latest writing (compact) ---------- */
+.md-typeset .mini-posts { display: flex; flex-direction: column; margin: .8rem 0 .4rem; }
+.md-typeset .mini-posts a {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--mp-line);
+  color: var(--mp-ink);
+  text-decoration: none;
+  font-size: .8rem;
+}
+.md-typeset .mini-posts a:hover { color: var(--mp-link); }
+.md-typeset .mini-posts span {
+  flex: 0 0 4.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .65rem;
+  color: var(--mp-muted);
+}
+.md-typeset .more-link { font-weight: 600; font-size: .78rem; }
+
+/* ---------- Case study pages ---------- */
+.md-typeset .cs-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mp-line);
+  font-weight: 600;
+  font-size: .78rem;
+}
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) th { background: var(--mp-navy); color: #fff; }
+.md-typeset h3 { color: var(--mp-navy); }
+
+/* ---------- Experience ---------- */
+.md-typeset .exp-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  gap: .8rem;
+  margin: .6rem 0 1.2rem;
+}
+.md-typeset .exp-summary > div {
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  border-radius: 8px;
+  padding: .7rem .9rem;
+}
+.md-typeset .exp-summary strong {
+  display: block;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: .95rem;
+  color: var(--mp-navy);
+}
+.md-typeset .exp-summary span { font-size: .68rem; color: var(--mp-muted); line-height: 1.4; display: block; }
+.md-typeset .exp-links { font-weight: 600; }
+
+/* ---------- Writing page (moved from the old homepage) ---------- */
+.post-list .post {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+.post-list .post h3 { margin: 0; }
+.post-list .post p { margin: .5rem 0; }
+.post-list .post a { color: #0077cc; text-decoration: none; }
+.post-list .post a:hover { text-decoration: underline; }
+.post-list .post-date {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8em;
+  font-weight: 600;
+  color: #7a5200;
+  background: linear-gradient(135deg, #fff8e1, #ffe9a8);
+  border: 1px solid #f3cf6b;
+  box-shadow: 0 1px 2px rgba(154, 115, 0, .15);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.post-list .post-date-icon { width: 14px; height: 14px; fill: #e8a500; flex-shrink: 0; }
+.post-list .post-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+
+/* ---------- Footer ---------- */
+.site-footer p { margin: .8rem 0; font-size: .7rem; }
+.site-footer a { color: #fff; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 44.9375em) {
+  .md-typeset .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
+  .md-typeset .hero__photo { width: 150px; height: 150px; align-self: center; }
+  .md-typeset .hero h1 { font-size: 1.8rem; }
+}
+
+.md-typeset .admonition { font-size: .74rem; line-height: 1.6; }
